@@ -119,13 +119,13 @@ async function hadithPage(id, token) {
   if (i == null) return show(`<p class="empty">${esc(bn(id))} নম্বরের হাদিস পাওয়া যায়নি।</p>`, 'হাদিস');
   const h = await read(id);
   if (token !== view) return;
-  const c = book.rows[i].chapter, prev = book.rows[i - 1], next = book.rows[i + 1];
+  const c = book.rows[i].chapter, prev = book.rows[i - 1], next = book.rows[i + 1], open = $('openAll').checked ? ' open' : '';
   const step = `<span class="step">${prev ? `<a href="#${book.id}/${prev.id}" title="আগের হাদিস (←)">‹ আগের</a>` : ''}${next ? `<a href="#${book.id}/${next.id}" title="পরের হাদিস (→)">পরের ›</a>` : ''}</span>`;
   show(crumb(c, 'হাদিস ' + bn(h.id), step) +
     hero(`অধ্যায় ${bn(c + 1)}: ${esc(book.chapters[c].name)}`, `${esc(book.name)} ${bn(h.id)}: ${esc(h.title)}`,
       `${bn(h.lessons.length)}টি শিক্ষা` + (web(h.url) ? ` · <a target="_blank" rel="noopener" href="${web(h.url)}">মূল হাদিস পড়ুন ↗</a>` : '')) +
     '<h2 class="band">হাদিসের শিক্ষা ও ব্যাখ্যা</h2>' +
-    h.lessons.map((l, n) => `<article><h2><span class="num">${icon('star')}${bn(n + 1)}</span>${esc(l.title)}</h2><p>${esc(l.explanation)}</p>${arabicCard(l)}${sourceCard(l)}</article>`).join('') +
+    h.lessons.map((l, n) => `<article><h2><span class="num">${icon('star')}${bn(n + 1)}</span>${esc(l.title)}</h2><p>${esc(l.explanation)}</p><details${open}><summary>${icon('open')}আরবি ও উৎস${icon('down')}</summary>${arabicCard(l)}${sourceCard(l)}</details></article>`).join('') +
     '<nav class="pager">' + (prev ? `<a href="#${book.id}/${prev.id}"><small>‹ আগের হাদিস ${bn(prev.id)}</small>${esc(prev.title)}</a>` : '') +
     (next ? `<a href="#${book.id}/${next.id}"><small>পরের হাদিস ${bn(next.id)} ›</small>${esc(next.title)}</a>` : '') + '</nav>',
     h.reference, c);
@@ -233,12 +233,11 @@ if (!windows) [...$('arFace').options].filter(o => o.dataset.windows != null).fo
 setting('arFace', '--face', windows ? 'Traditional Arabic' : 'Amiri');
 setting('arSize', '--ar', 28, 'px');
 setting('bnSize', '--bn', 18, 'px');
-for (const id of ['showArabic', 'showSource']) {
-  const apply = () => document.body.classList.toggle('no-' + id, !$(id).checked);
-  $(id).checked = store[id] !== '0';
-  $(id).onchange = () => { store[id] = +$(id).checked; apply(); };
-  apply();
-}
+$('openAll').checked = store.openAll === '1';
+$('openAll').onchange = e => {
+  store.openAll = +e.target.checked;
+  document.querySelectorAll('details').forEach(d => d.open = e.target.checked);
+};
 
 get('books').then(list => { books = list; return route(); }).catch(() => {
   $('main').innerHTML = '<p class="empty">লোড করা যায়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।</p>';

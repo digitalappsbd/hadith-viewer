@@ -6,10 +6,10 @@
 <title>আল হাদিস</title>
 <meta name="description" content="সহিহ বুখারির প্রতিটি হাদিসের শিক্ষা ও ব্যাখ্যা, আরবি উদ্ধৃতি ও উৎসসহ।">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=my45ja68">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New&display=swap" media="print" onload="this.media='all'">
 <script>if(localStorage.dark==='1')document.documentElement.classList.add('dark')</script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=my45ja68"></script>
 </head>
 <body>
 <svg hidden>
@@ -22,6 +22,7 @@
 <symbol id="i-cols" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="1.5"/><path d="M12 3.5v17"/></symbol>
 <symbol id="i-book" viewBox="0 0 34 30"><path d="M1 5 16 1v25L3 29a2 2 0 0 1-2-2z" fill="#9cc495" stroke="none"/><path d="m18 1 13 3.5a2 2 0 0 1 2 2V24a2 2 0 0 1-2 2L18 29z" fill="#428038" stroke="none"/><path d="M5 11l7-1.5M5 16l7-1.5" stroke="#fff"/></symbol>
 <symbol id="i-open" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.5 3.5 4.800v13C7 17.5 10 18 12 19.500c2-1.5 5-2 8.5-1.700v-13C17 4.5 14 5 12 6.500zM12 6.500v13"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-star" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="2"/><rect x="8" y="8" width="24" height="24" rx="2" transform="rotate(45 20 20)"/></symbol>
 </svg>
 
@@ -67,8 +68,7 @@
   <label class="row" for="bnSize">বাংলা ফন্ট সাইজ <output></output></label>
   <input id="bnSize" type="range" min="14" max="32">
   <h3><svg><use href="#i-cols"/></svg>রিডিং লেআউট</h3>
-  <label class="row">আরবি দেখান <input id="showArabic" type="checkbox" role="switch"></label>
-  <label class="row">উৎস দেখান <input id="showSource" type="checkbox" role="switch"></label>
+  <label class="row">আরবি ও উৎস খোলা রাখুন <input id="openAll" type="checkbox" role="switch"></label>
   <div id="toc" class="card" hidden></div>
 </aside>
 </body>
