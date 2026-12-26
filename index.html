@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আল হাদিস</title>
+<meta name="description" content="সহিহ বুখারির প্রতিটি হাদিসের শিক্ষা ও ব্যাখ্যা, আরবি উদ্ধৃতি ও উৎসসহ।">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New&display=swap" media="print" onload="this.media='all'">
+<script>if(localStorage.dark==='1')document.documentElement.classList.add('dark')</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg hidden>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.2 12 4l8 6.2V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18z"/><circle cx="12" cy="13.5" r="2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 8.5h8M12 8.5V16"/></symbol>
+<symbol id="i-cols" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="1.5"/><path d="M12 3.5v17"/></symbol>
+<symbol id="i-book" viewBox="0 0 34 30"><path d="M1 5 16 1v25L3 29a2 2 0 0 1-2-2z" fill="#9cc495" stroke="none"/><path d="m18 1 13 3.5a2 2 0 0 1 2 2V24a2 2 0 0 1-2 2L18 29z" fill="#428038" stroke="none"/><path d="M5 11l7-1.5M5 16l7-1.5" stroke="#fff"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.5 3.5 4.800v13C7 17.5 10 18 12 19.500c2-1.5 5-2 8.5-1.700v-13C17 4.5 14 5 12 6.500zM12 6.500v13"/></symbol>
+<symbol id="i-star" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="2"/><rect x="8" y="8" width="24" height="24" rx="2" transform="rotate(45 20 20)"/></symbol>
+</svg>
+
+<nav id="rail" aria-label="মেনু">
+  <a class="logo" id="r-logo" href="#">আল<br>হাদিস</a>
+  <div>
+    <a id="r-home" href="#" title="প্রথম হাদিস"><svg><use href="#i-home"/></svg></a>
+    <a id="r-list" href="#" title="এই অধ্যায়ের সব হাদিস"><svg><use href="#i-list"/></svg></a>
+    <button id="r-search" title="খুঁজুন ( / )"><svg><use href="#i-search"/></svg></button>
+    <a id="r-out" target="_blank" rel="noopener" title="ihadis.com-এ দেখুন"><svg><use href="#i-out"/></svg></a>
+  </div>
+</nav>
+
+<header>
+  <button id="menu" aria-label="অধ্যায়ের তালিকা"><svg><use href="#i-list"/></svg></button>
+  <strong>আল হাদিস</strong>
+  <form id="find" class="pill"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="হাদিস নম্বর বা শিরোনাম" aria-label="হাদিস নম্বর বা শিরোনাম" autocomplete="off"></form>
+  <button id="theme" class="round" title="দিন / রাত"><svg><use href="#i-sun"/></svg></button>
+</header>
+
+<aside id="left">
+  <div class="tabs"><button data-tab="books">বই</button><button data-tab="chapters" class="on">অধ্যায়</button></div>
+  <label class="pill" id="chap-search"><svg><use href="#i-search"/></svg><input id="cq" type="search" placeholder="অধ্যায় সার্চ করুন" autocomplete="off"></label>
+  <div id="chapters" class="items"></div>
+  <div id="books" class="items" hidden></div>
+</aside>
+
+<main id="main"><p class="empty">লোড হচ্ছে…</p></main>
+
+<aside id="right">
+  <h3><svg><use href="#i-text"/></svg>ফন্ট সেটিংস</h3>
+  <label class="row">আরবি ফন্ট ফেস</label>
+  <select id="arFace" aria-label="আরবি ফন্ট ফেস">
+    <button><selectedcontent></selectedcontent></button>
+    <option data-windows value="Traditional Arabic"><span>Traditional Arabic</span><span class="sample" lang="ar" style="font-family:'Traditional Arabic'">بِسْمِ اللَّهِ</span></option>
+    <option data-windows value="Arabic Typesetting"><span>Arabic Typesetting</span><span class="sample" lang="ar" style="font-family:'Arabic Typesetting'">بِسْمِ اللَّهِ</span></option>
+    <option data-windows value="Simplified Arabic"><span>Simplified Arabic</span><span class="sample" lang="ar" style="font-family:'Simplified Arabic'">بِسْمِ اللَّهِ</span></option>
+    <option value="Amiri"><span>Amiri</span><span class="sample" lang="ar" style="font-family:'Amiri'">بِسْمِ اللَّهِ</span></option>
+    <option value="Scheherazade New"><span>Scheherazade New</span><span class="sample" lang="ar" style="font-family:'Scheherazade New'">بِسْمِ اللَّهِ</span></option>
+  </select>
+  <label class="row" for="arSize">আরবি ফন্ট সাইজ <output></output></label>
+  <input id="arSize" type="range" min="18" max="48">
+  <label class="row" for="bnSize">বাংলা ফন্ট সাইজ <output></output></label>
+  <input id="bnSize" type="range" min="14" max="32">
+  <h3><svg><use href="#i-cols"/></svg>রিডিং লেআউট</h3>
+  <label class="row">আরবি দেখান <input id="showArabic" type="checkbox" role="switch"></label>
+  <label class="row">উৎস দেখান <input id="showSource" type="checkbox" role="switch"></label>
+  <div id="toc" class="card" hidden></div>
+</aside>
+</body>
+</html>
